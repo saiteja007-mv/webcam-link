@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.log
+captures/
+.idea/
+
+# Release signing: never commit the key or its passwords (docs/ANDROID-RELEASE.md)
+keystore.properties
+*.jks
+*.keystore

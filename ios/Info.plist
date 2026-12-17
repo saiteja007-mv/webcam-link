@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>Webcam Link</string>
+    <key>CFBundleName</key>
+    <string>Webcam Link</string>
+    <!-- App version: bump on every publish (the OTA page shows it). AppInfo.version reads it. -->
+    <key>CFBundleShortVersionString</key>
+    <string>0.2.1</string>
+    <key>CFBundleVersion</key>
+    <string>5</string>
+
+    <!-- The home-screen icon. xtool only sets the legacy CFBundleIconFile, which iOS 27 ignores; this points at
+         AppIcon60x60@2x/@3x.png, which xtool.yml's `resources` packs into the app root. -->
+    <key>CFBundleIcons</key>
+    <dict>
+        <key>CFBundlePrimaryIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array>
+                <string>AppIcon60x60</string>
+            </array>
+        </dict>
+    </dict>
+
+    <key>NSCameraUsageDescription</key>
+    <string>Webcam Link sends the camera picture to your paired Windows PC, which uses it as a webcam.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Webcam Link sends the microphone sound to your paired Windows PC, which uses it as a microphone.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Webcam Link lets your Windows PC find this phone on your Wi-Fi and connect to it.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_iphonecam._tcp</string>
+    </array>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Webcam Link saves the videos you record on the phone to your photo library.</string>
+
+    <!-- Export compliance (owner decision 2026-12-16): only Apple's OS encryption (CryptoKit), so App Store
+         Connect does not ask on every upload. -->
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
+
+    <key>UIRequiresFullScreen</key>
+    <true/>
+    <key>UIUserInterfaceStyle</key>
+    <string>Dark</string>
+    <key>UIStatusBarHidden</key>
+    <true/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+</dict>
+</plist>

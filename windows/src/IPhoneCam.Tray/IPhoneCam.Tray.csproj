@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <AssemblyName>IPhoneCam.Tray</AssemblyName>
+    <RootNamespace>IPhoneCam.Tray</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- The Windows product version: the installer (scripts/build-installer.ps1) and "Check for updates" read it here. -->
+    <Version>0.1.0</Version>
+    <!-- WPF Fluent theme (Application.ThemeMode) is still marked experimental -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <!-- WPF and WinForms both define Application, MessageBox, ...: keep WinForms out of the global usings. -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <InternalsVisibleTo Include="IPhoneCam.Tray.Tests" />
+    <Compile Include="..\Product.cs" Link="Product.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IPhoneCam.Protocol\IPhoneCam.Protocol.csproj" />
+    <ProjectReference Include="..\IPhoneCam.Transport\IPhoneCam.Transport.csproj" />
+    <ProjectReference Include="..\IPhoneCam.Media\IPhoneCam.Media.csproj" />
+    <ProjectReference Include="..\IPhoneCam.FrameChannel\IPhoneCam.FrameChannel.csproj" />
+  </ItemGroup>
+
+  <!-- The virtual camera host is built by another task; link it as soon as the project exists. -->
+  <ItemGroup Condition="Exists('..\IPhoneCam.VirtualCamera\IPhoneCam.VirtualCamera.csproj')">
+    <ProjectReference Include="..\IPhoneCam.VirtualCamera\IPhoneCam.VirtualCamera.csproj" />
+  </ItemGroup>
+  <PropertyGroup Condition="Exists('..\IPhoneCam.VirtualCamera\IPhoneCam.VirtualCamera.csproj')">
+    <DefineConstants>$(DefineConstants);HAS_VCAM</DefineConstants>
+  </PropertyGroup>
+
+</Project>

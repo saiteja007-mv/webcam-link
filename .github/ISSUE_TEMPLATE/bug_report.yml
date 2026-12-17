@@ -1,0 +1,49 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: phone
+    attributes:
+      label: Phone
+      options: [iPhone, Android]
+    validations:
+      required: true
+  - type: input
+    id: phone-model
+    attributes:
+      label: Phone model and OS version
+      placeholder: e.g. iPhone 16 Pro, iOS 27.1 / Pixel 8, Android 16
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Connection
+      options: [USB, Wi-Fi, Both / not sure]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App versions
+      description: Windows app version (Settings in the window) and phone app version.
+      placeholder: Windows 0.1.0, phone 0.2.0
+  - type: input
+    id: consumer
+    attributes:
+      label: Which Windows app shows the problem?
+      placeholder: e.g. OBS 31, Teams, Chrome, Camera app
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Attach or paste the relevant part of %LOCALAPPDATA%\WebcamLink\logs\tray-YYYYMMDD.log
+      render: text

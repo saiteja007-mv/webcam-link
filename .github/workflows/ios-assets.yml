@@ -1,0 +1,46 @@
+# Compiles the iPhone app's asset catalog (the App Store icon) with Apple's own actool on a Mac runner.
+# Manual only. Output = the contents of ios/Resources/compiled/ (Assets.car, loose icon PNGs, partial.plist),
+# which scripts/appstore.py copies into the App Store build. Replace that folder with the artifact:
+#   gh workflow run ios-assets.yml --ref <branch>
+#   gh run watch <run-id>          # run id: gh run list --workflow ios-assets.yml --limit 1
+#   Remove-Item -Recurse ios\Resources\compiled; gh run download <run-id> -n ios-assets -D ios/Resources/compiled
+name: ios-assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actool:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: xcodebuild -version && xcrun actool --version
+
+      # App Store rejects an icon with an alpha channel (ITMS-90717). The source is RGB; keep it that way.
+      - name: Icon has no alpha
+        run: |
+          icon=ios/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          sips -g pixelWidth -g pixelHeight -g hasAlpha "$icon"
+          sips -g hasAlpha "$icon" | grep -q 'hasAlpha: no'
+
+      # Same flags as an Xcode app target. --target-device lists match UIDeviceFamily [1, 2] (iPhone + iPad).
+      - name: Compile
+        run: |
+          mkdir -p out
+          xcrun actool ios/Resources/Assets.xcassets --compile out \
+            --platform iphoneos --minimum-deployment-target 26.0 \
+            --app-icon AppIcon --output-partial-info-plist out/partial.plist \
+            --target-device iphone --target-device ipad \
+            --output-format human-readable-text --notices --warnings --errors
+          ls -la out && cat out/partial.plist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-assets
+          path: out/
+          if-no-files-found: error

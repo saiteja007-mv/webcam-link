@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- VCamCheck [slot] [name]: starts the virtual camera and keeps it until Enter (check it in the Windows Camera app). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IPhoneCam.VirtualCamera\IPhoneCam.VirtualCamera.csproj" />
+  </ItemGroup>
+
+</Project>

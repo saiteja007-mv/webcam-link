@@ -1,0 +1,15 @@
+# `version` is the xtool.yml schema version, not the app version (that is CFBundleShortVersionString in Info.plist).
+version: 1
+# Never rename bundleID or product: each change burns a new App ID. (Renamed once, 0.2.0: iPhone Cam -> Webcam Link.)
+bundleID: com.saiteja.webcamlink
+product: IPhoneCam
+infoPath: Info.plist
+# The 1024 px source (RGB, no alpha) is also the single-size icon of the App Store asset catalog;
+# after changing it, recompile ios/Resources/compiled/ (see scripts/appstore.py).
+iconPath: Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+# The icon iOS actually shows (Info.plist CFBundleIcons): 120 and 180 px copies in the app root.
+# Redraw all three with scripts/mkicon.py if the icon changes.
+resources:
+  - Resources/AppIcon60x60@2x.png
+  - Resources/AppIcon60x60@3x.png
+  - Resources/PrivacyInfo.xcprivacy

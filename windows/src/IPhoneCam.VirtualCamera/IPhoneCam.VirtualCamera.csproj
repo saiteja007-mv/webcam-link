@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Creates the "iPhone Cam" virtual camera (MFCreateVirtualCamera) for the tray app. The camera's source is the
+       registered IPhoneCam.Source DLL (scripts/register-source.ps1). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DirectNAot.Extensions" Version="1.7.1" />
+    <ProjectReference Include="..\IPhoneCam.FrameChannel\IPhoneCam.FrameChannel.csproj" />
+    <Compile Include="..\Product.cs" Link="Product.cs" />
+  </ItemGroup>
+
+</Project>

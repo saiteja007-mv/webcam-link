@@ -1,0 +1,12 @@
+references/
+bin/
+obj/
+.vs/
+*.user
+publish/
+TestResults/
+ios/.build/
+ios/xtool/
+*.ipa
+.superpowers/
+dist/

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Self-test of the published virtual camera source DLL, in-process: no registration, no elevation.
+       SourceHarness [path\to\IPhoneCam.Source.dll]   (default: windows\publish\Source\IPhoneCam.Source.dll) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DirectNAot.Extensions" Version="1.7.1" />
+    <ProjectReference Include="..\..\src\IPhoneCam.FrameChannel\IPhoneCam.FrameChannel.csproj" />
+  </ItemGroup>
+
+</Project>
