@@ -18,6 +18,8 @@ Free and open source. No watermark, no account, no cloud.
 
 <img src="docs/images/hero.png" alt="A phone on a tripod streaming live video to a laptop video call" width="860" />
 
+![Preview of the Webcam Link launch video](docs/images/launch-preview.gif)
+
 https://github.com/user-attachments/assets/d15c0656-b129-47ea-a275-b5ce1b0e3004
 
 </div>
